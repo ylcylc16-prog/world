@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>
+!(function(j,a,g){j.__itrace_conf = {bid: 'f43basl8-6nqu7l3w',rel: '0.0.1', spa: true, uid: '', plugins:['jserror','interface','perf','resource','flow','blank']};var b = a.createElement("script");var d = a.getElementsByTagName("script")[0];b.type = "text/javascript";b.crossorigin = true;b.async = true;b.onload = function(){j.__itrace && j.__itrace.setReady()};d.parentNode.insertBefore(b,d);b.src = g})(window, document, "https://g.alicdn.com/woodpeckerx/itrace-next/itrace.iife.js")
+</script>
+
+<!-- 同站请求保留Referer，跨站请求不发送 -->
+<meta name="referrer" content="same-origin">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>方块世界 BlockVerse — Minecraft 服务器</title>
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<!-- ===== Background Layer ===== -->
+<div id="bg-layer">
+    <!-- Pixel Clouds -->
+    <div class="pixel-cloud cloud-1"></div>
+    <div class="pixel-cloud cloud-2"></div>
+    <div class="pixel-cloud cloud-3"></div>
+    <div class="pixel-cloud cloud-4"></div>
+
+    <!-- SVG Landscape -->
+    <svg id="bg-landscape" viewBox="0 0 1440 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="sunGlow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#F97316" stop-opacity="0.3"/>
+            </linearGradient>
+        </defs>
+        <!-- Sun -->
+        <circle cx="1150" cy="100" r="55" fill="url(#sunGlow)"/>
+        <circle cx="1150" cy="100" r="38" fill="#FBBF24" opacity="0.95"/>
+        <!-- Sun rays -->
+        <circle cx="1150" cy="100" r="75" fill="#FBBF24" opacity="0.08"/>
+        <circle cx="1150" cy="100" r="100" fill="#FBBF24" opacity="0.04"/>
+
+        <!-- Far mountains (stone) -->
+        <path id="far-mountains" fill="#94A3B8" opacity="0.55"/>
+        <!-- Snow patches on far mountains -->
+        <path id="far-snow" fill="white" opacity="0.4"/>
+
+        <!-- Mid mountains (forest green) -->
+        <path id="mid-mountains" fill="#4ADE80" opacity="0.7"/>
+
+        <!-- Near hills (bright green) -->
+        <path id="near-hills" fill="#22C55E" opacity="0.85"/>
+
+        <!-- Grass base -->
+        <rect x="0" y="440" width="1440" height="60" fill="#16A34A" opacity="0.9"/>
+        <rect x="0" y="470" width="1440" height="30" fill="#15803D" opacity="0.8"/>
+
+        <!-- Block Trees (SVG rectangles) -->
+        <!-- Tree 1 -->
+        <rect x="180" y="395" width="10" height="28" rx="1" fill="#92400E"/>
+        <rect x="166" y="370" width="38" height="28" rx="2" fill="#16A34A"/>
+        <rect x="172" y="358" width="26" height="16" rx="2" fill="#22C55E"/>
+        <!-- Tree 2 -->
+        <rect x="520" y="385" width="12" height="32" rx="1" fill="#78350F"/>
+        <rect x="504" y="356" width="44" height="32" rx="2" fill="#15803D"/>
+        <rect x="510" y="342" width="32" height="18" rx="2" fill="#16A34A"/>
+        <!-- Tree 3 -->
+        <rect x="880" y="400" width="10" height="24" rx="1" fill="#92400E"/>
+        <rect x="866" y="378" width="38" height="26" rx="2" fill="#16A34A"/>
+        <rect x="872" y="366" width="26" height="16" rx="2" fill="#22C55E"/>
+        <!-- Tree 4 -->
+        <rect x="1250" y="390" width="11" height="30" rx="1" fill="#78350F"/>
+        <rect x="1234" y="362" width="42" height="30" rx="2" fill="#15803D"/>
+        <rect x="1240" y="350" width="30" height="16" rx="2" fill="#22C55E"/>
+        <!-- Tree 5 (small) -->
+        <rect x="350" y="410" width="8" height="20" rx="1" fill="#92400E"/>
+        <rect x="340" y="394" width="28" height="20" rx="2" fill="#16A34A"/>
+        <rect x="344" y="384" width="20" height="14" rx="2" fill="#22C55E"/>
+        <!-- Tree 6 (small) -->
+        <rect x="1060" y="408" width="8" height="22" rx="1" fill="#92400E"/>
+        <rect x="1050" y="390" width="28" height="22" rx="2" fill="#16A34A"/>
+        <rect x="1054" y="380" width="20" height="14" rx="2" fill="#22C55E"/>
+
+        <!-- Flowers / grass details -->
+        <rect x="260" y="434" width="4" height="8" rx="1" fill="#F472B6"/>
+        <rect x="450" y="432" width="4" height="10" rx="1" fill="#FBBF24"/>
+        <rect x="680" y="434" width="4" height="8" rx="1" fill="#A78BFA"/>
+        <rect x="950" y="433" width="4" height="9" rx="1" fill="#F472B6"/>
+        <rect x="1150" y="434" width="4" height="8" rx="1" fill="#FBBF24"/>
+        <rect x="1320" y="432" width="4" height="10" rx="1" fill="#A78BFA"/>
+        <!-- Grass tufts -->
+        <rect x="140" y="436" width="3" height="6" rx="0.5" fill="#4ADE80"/>
+        <rect x="400" y="435" width="3" height="7" rx="0.5" fill="#4ADE80"/>
+        <rect x="760" y="436" width="3" height="6" rx="0.5" fill="#4ADE80"/>
+        <rect x="1000" y="435" width="3" height="7" rx="0.5" fill="#4ADE80"/>
+    </svg>
+
+    <!-- Particles container -->
+    <div id="particles"></div>
+</div>
+
+<!-- ===== Navigation ===== -->
+<nav id="navbar">
+    <div class="nav-inner">
+        <!-- Logo -->
+        <a href="#hero" class="logo-link">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="4" width="24" height="24" rx="4" fill="#16A34A"/>
+                <rect x="8" y="8" width="7" height="7" rx="1" fill="#22C55E"/>
+                <rect x="17" y="8" width="7" height="7" rx="1" fill="#15803D"/>
+                <rect x="8" y="17" width="7" height="7" rx="1" fill="#15803D"/>
+                <rect x="17" y="17" width="7" height="7" rx="1" fill="#22C55E"/>
+            </svg>
+            <span class="logo-text">方块世界</span>
+        </a>
+
+        <!-- Desktop nav links -->
+        <div class="nav-links-desktop">
+            <a href="#hero" class="nav-link">首页</a>
+            <a href="#features" class="nav-link">特色玩法</a>
+            <a href="#join" class="nav-link">加入方式</a>
+            <a href="#faq" class="nav-link">常见问题</a>
+        </div>
+
+        <!-- Hamburger -->
+        <div class="hamburger" id="hamburger" aria-label="菜单" role="button" tabindex="0">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#hero" class="nav-link">首页</a>
+        <a href="#features" class="nav-link">特色玩法</a>
+        <a href="#join" class="nav-link">加入方式</a>
+        <a href="#faq" class="nav-link">常见问题</a>
+    </div>
+</nav>
+
+<!-- ===== Hero Section ===== -->
+<section id="hero">
+    <div class="hero-inner">
+        <h1 class="hero-title reveal">探索无限可能的<br>方块世界</h1>
+        <p class="hero-subtitle reveal reveal-delay-1">一个简洁、纯粹、充满美景的生存服务器</p>
+
+        <div class="ip-box reveal reveal-delay-2">
+            <span class="ip-text" id="ipText">cn-bj1.mfrp.space:42738</span>
+            <button class="copy-btn" id="copyBtn" aria-label="复制服务器地址">
+                <span class="btn-icon" id="copyIcon">📋</span>
+                <span id="copyLabel">复制</span>
+            </button>
+        </div>
+
+        <div class="reveal reveal-delay-3">
+            <button class="cta-btn" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">
+                立即加入
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Features Section ===== -->
+<section id="features">
+    <h2 class="section-title reveal">特色玩法</h2>
+    <p class="section-desc reveal reveal-delay-1">在方块世界，每一刻都充满惊喜与乐趣</p>
+
+    <div class="features-grid">
+        <!-- Card 1 -->
+        <div class="glass-card feature-card reveal reveal-delay-1">
+            <div class="feature-icon" style="background:rgba(34,197,94,0.15);">
+                <span aria-hidden="true">🌱</span>
+            </div>
+            <h3>纯净生存</h3>
+            <p>原版生存体验，无多余插件干扰，回归 Minecraft 最纯粹的乐趣</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="glass-card feature-card reveal reveal-delay-2">
+            <div class="feature-icon" style="background:rgba(59,130,246,0.15);">
+                <span aria-hidden="true">👥</span>
+            </div>
+            <h3>友好社区</h3>
+            <p>热情友善的玩家群体，互帮互助，新手也能快速融入</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="glass-card feature-card reveal reveal-delay-3">
+            <div class="feature-icon" style="background:rgba(249,115,22,0.15);">
+                <span aria-hidden="true">🖥️</span>
+            </div>
+            <h3>稳定运行</h3>
+            <p>高性能服务器保障，7×24 小时在线，告别卡顿与掉线</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="glass-card feature-card reveal reveal-delay-1">
+            <div class="feature-icon" style="background:rgba(168,85,247,0.15);">
+                <span aria-hidden="true">🎉</span>
+            </div>
+            <h3>精彩活动</h3>
+            <p>定期举办建筑比赛、探险活动与节日庆典，精彩不断</p>
+        </div>
+        <!-- Card 5 -->
+        <div class="glass-card feature-card reveal reveal-delay-2">
+            <div class="feature-icon" style="background:rgba(236,72,153,0.15);">
+                <span aria-hidden="true">🧱</span>
+            </div>
+            <h3>自由建筑</h3>
+            <p>广阔的建造空间，从温馨小屋到宏伟城堡，释放你的创造力</p>
+        </div>
+        <!-- Card 6 -->
+        <div class="glass-card feature-card reveal reveal-delay-3">
+            <div class="feature-icon" style="background:rgba(20,184,166,0.15);">
+                <span aria-hidden="true">🧭</span>
+            </div>
+            <h3>探索冒险</h3>
+            <p>丰富的自然地貌与隐藏秘境，每一次出发都是全新冒险</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Scenery Showcase ===== -->
+<section id="scenery">
+    <h2 class="section-title reveal">世界美景</h2>
+    <p class="section-desc reveal reveal-delay-1">用方块构筑的每一处风景，都值得驻足欣赏</p>
+
+    <div class="scenery-frame reveal reveal-delay-2">
+        <div class="scenery-svg-wrap">
+            <svg viewBox="0 0 800 350" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="scSky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#7DD3FC"/>
+                        <stop offset="50%" stop-color="#BAE6FD"/>
+                        <stop offset="80%" stop-color="#FDE68A"/>
+                        <stop offset="100%" stop-color="#FDBA74"/>
+                    </linearGradient>
+                    <linearGradient id="scSunG" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#FBBF24"/>
+                        <stop offset="100%" stop-color="#F97316" stop-opacity="0.4"/>
+                    </linearGradient>
+                    <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.6"/>
+                        <stop offset="100%" stop-color="#0284C7" stop-opacity="0.8"/>
+                    </linearGradient>
+                </defs>
+                <!-- Sky -->
+                <rect width="800" height="350" fill="url(#scSky)"/>
+                <!-- Sun -->
+                <circle cx="650" cy="70" r="40" fill="#FBBF24" opacity="0.15"/>
+                <circle cx="650" cy="70" r="28" fill="url(#scSunG)"/>
+                <!-- Clouds -->
+                <g opacity="0.85">
+                    <rect x="100" y="40" width="50" height="14" rx="2" fill="white"/>
+                    <rect x="112" y="28" width="30" height="14" rx="2" fill="white"/>
+                    <rect x="400" y="55" width="60" height="16" rx="2" fill="white" opacity="0.7"/>
+                    <rect x="416" y="42" width="36" height="16" rx="2" fill="white" opacity="0.7"/>
+                </g>
+                <!-- Far mountains -->
+                <path d="M0,350 L0,200 L40,190 L80,195 L120,175 L160,185 L200,160 L240,170 L280,150 L320,165 L360,155 L400,170 L440,145 L480,160 L520,150 L560,165 L600,155 L640,170 L680,160 L720,175 L760,165 L800,180 L800,350 Z" fill="#94A3B8" opacity="0.45"/>
+                <!-- Mid mountains -->
+                <path d="M0,350 L0,240 L60,225 L120,235 L180,215 L240,225 L300,205 L360,220 L420,200 L480,215 L540,210 L600,225 L660,215 L720,230 L780,220 L800,230 L800,350 Z" fill="#4ADE80" opacity="0.65"/>
+                <!-- Lake -->
+                <ellipse cx="400" cy="290" rx="120" ry="30" fill="url(#waterG)"/>
+                <!-- Near terrain -->
+                <path d="M0,350 L0,280 L50,270 L100,275 L150,265 L200,272 L250,260 L300,268 L340,275 L380,280 L420,278 L460,270 L500,275 L540,265 L580,272 L620,268 L660,275 L700,270 L740,278 L780,272 L800,280 L800,350 Z" fill="#22C55E" opacity="0.85"/>
+                <!-- Grass base -->
+                <rect x="0" y="310" width="800" height="40" fill="#16A34A" opacity="0.9"/>
+                <!-- Trees -->
+                <g>
+                    <rect x="90" y="255" width="8" height="22" rx="1" fill="#92400E"/>
+                    <rect x="78" y="236" width="32" height="22" rx="2" fill="#16A34A"/>
+                    <rect x="82" y="226" width="24" height="14" rx="2" fill="#22C55E"/>
+
+                    <rect x="280" y="248" width="9" height="24" rx="1" fill="#78350F"/>
+                    <rect x="266" y="226" width="36" height="26" rx="2" fill="#15803D"/>
+                    <rect x="272" y="214" width="24" height="16" rx="2" fill="#16A34A"/>
+
+                    <rect x="560" y="250" width="8" height="22" rx="1" fill="#92400E"/>
+                    <rect x="548" y="232" width="32" height="22" rx="2" fill="#16A34A"/>
+                    <rect x="552" y="222" width="24" height="14" rx="2" fill="#22C55E"/>
+
+                    <rect x="700" y="252" width="7" height="20" rx="1" fill="#92400E"/>
+                    <rect x="690" y="236" width="28" height="20" rx="2" fill="#16A34A"/>
+                    <rect x="694" y="226" width="20" height="14" rx="2" fill="#22C55E"/>
+                </g>
+                <!-- Flowers -->
+                <rect x="170" y="304" width="4" height="8" rx="1" fill="#F472B6"/>
+                <rect x="460" y="303" width="4" height="9" rx="1" fill="#FBBF24"/>
+                <rect x="630" y="304" width="4" height="8" rx="1" fill="#A78BFA"/>
+                <!-- Water sparkles -->
+                <rect x="370" y="282" width="6" height="2" rx="1" fill="white" opacity="0.5"/>
+                <rect x="420" y="288" width="5" height="2" rx="1" fill="white" opacity="0.4"/>
+            </svg>
+        </div>
+        <div class="scenery-overlay">
+            <h3>方块构筑的无限风光</h3>
+            <p>从晨曦中的山峦到日落下的湖畔，每一帧都是风景</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Join Guide ===== -->
+<section id="join">
+    <h2 class="section-title reveal">三步加入</h2>
+    <p class="section-desc reveal reveal-delay-1">简单几步，即刻开启你的方块冒险之旅</p>
+
+    <div class="steps-row">
+        <div class="glass-card step-card reveal reveal-delay-1">
+            <div class="step-num">1</div>
+            <h3>启动 Minecraft</h3>
+            <p>打开 Java 版 Minecraft，确保版本为 1.12.2</p>
+        </div>
+        <div class="step-connector reveal reveal-delay-2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+        <div class="glass-card step-card reveal reveal-delay-2">
+            <div class="step-num">2</div>
+            <h3>添加服务器</h3>
+            <p>选择多人游戏 → 添加服务器，填写服务器名称</p>
+        </div>
+        <div class="step-connector reveal reveal-delay-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+        <div class="glass-card step-card reveal reveal-delay-3">
+            <div class="step-num">3</div>
+            <h3>粘贴地址进入</h3>
+            <p>在服务器地址栏粘贴<br><strong style="color:#F97316;">cn-bj1.mfrp.space:42738</strong><br>点击加入即可</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FAQ Section ===== -->
+<section id="faq">
+    <h2 class="section-title reveal">常见问题</h2>
+    <p class="section-desc reveal reveal-delay-1">关于方块世界，你可能想了解这些</p>
+
+    <div class="faq-list">
+        <div class="faq-item reveal reveal-delay-1">
+            <button class="faq-question" aria-expanded="false">
+                <span>支持什么版本？</span>
+                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer">
+                我们支持 Java 版（Java Edition）1.12.2，请使用对应版本客户端加入以获得最佳体验。暂不支持基岩版（Bedrock）。
+            </div>
+        </div>
+        <div class="faq-item reveal reveal-delay-2">
+            <button class="faq-question" aria-expanded="false">
+                <span>如何复制服务器地址？</span>
+                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer">
+                点击页面顶部服务器地址旁的「复制」按钮，地址会自动复制到剪贴板。你也可以手动选中地址文本进行复制，然后在游戏内粘贴即可。
+            </div>
+        </div>
+        <div class="faq-item reveal reveal-delay-3">
+            <button class="faq-question" aria-expanded="false">
+                <span>服务器全天候开放吗？</span>
+                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer">
+                是的！方块世界服务器 7×24 小时全天候运行，随时欢迎你加入探索。如遇维护会提前在社区通知。
+            </div>
+        </div>
+        <div class="faq-item reveal reveal-delay-4">
+            <button class="faq-question" aria-expanded="false">
+                <span>需要安装模组吗？</span>
+                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer">
+                不需要！方块世界是纯净生存服务器，无需安装任何模组或客户端修改，使用官方原版客户端即可直接加入游玩。
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+    <p>&copy; 2026 方块世界 BlockVerse. All rights reserved.</p>
+    <p class="footer-ip">cn-bj1.mfrp.space:42738</p>
+</footer>
+
+<script>
+    /* ===== Generate Stepped Mountain Paths ===== */
+    function steppedPath(points, stepX, baseY) {
+        var path = 'M0,' + baseY + ' V' + points[0].y + ' ';
+        var prevX = 0, prevY = points[0].y;
+        for (var i = 1; i < points.length; i++) {
+            var tx = points[i].x, ty = points[i].y;
+            var steps = Math.max(1, Math.round((tx - prevX) / stepX));
+            for (var s = 1; s <= steps; s++) {
+                var x = Math.round(prevX + (tx - prevX) * (s / steps));
+                var y = Math.round(prevY + (ty - prevY) * (s / steps));
+                path += 'H' + x + ' V' + y + ' ';
+            }
+            prevX = tx; prevY = ty;
+        }
+        path += 'H1440 V' + baseY + ' H0 Z';
+        return path;
+    }
+
+    /* Define mountain profiles */
+    var farProfile = [
+        {x:0,y:310},{x:80,y:295},{x:160,y:305},{x:240,y:275},{x:320,y:290},
+        {x:400,y:260},{x:480,y:275},{x:560,y:245},{x:640,y:265},{x:720,y:235},
+        {x:800,y:255},{x:880,y:240},{x:960,y:260},{x:1040,y:245},{x:1120,y:265},
+        {x:1200,y:250},{x:1280,y:270},{x:1360,y:255},{x:1440,y:275}
+    ];
+    var midProfile = [
+        {x:0,y:380},{x:120,y:360},{x:240,y:370},{x:360,y:340},{x:480,y:355},
+        {x:600,y:325},{x:720,y:345},{x:840,y:320},{x:960,y:340},{x:1080,y:330},
+        {x:1200,y:350},{x:1320,y:335},{x:1440,y:355}
+    ];
+    var nearProfile = [
+        {x:0,y:430},{x:160,y:415},{x:320,y:425},{x:480,y:410},{x:640,y:420},
+        {x:800,y:405},{x:960,y:418},{x:1120,y:410},{x:1280,y:422},{x:1440,y:430}
+    ];
+
+    /* Apply stepped paths to SVG */
+    document.getElementById('far-mountains').setAttribute('d', steppedPath(farProfile, 24, 500));
+    document.getElementById('mid-mountains').setAttribute('d', steppedPath(midProfile, 18, 500));
+    document.getElementById('near-hills').setAttribute('d', steppedPath(nearProfile, 14, 500));
+
+    /* Snow patches on far mountains (simplified) */
+    var snowPath = 'M400,260 L416,264 L432,260 L448,266 L464,270 L480,275 L464,274 L448,270 L432,268 L416,272 L400,268 Z ';
+    snowPath += 'M720,235 L736,240 L752,236 L768,242 L784,248 L800,255 L784,252 L768,248 L752,244 L736,246 L720,242 Z';
+    document.getElementById('far-snow').setAttribute('d', snowPath);
+
+    /* ===== Floating Block Particles ===== */
+    var particleContainer = document.getElementById('particles');
+    var blockColors = ['#22C55E','#16A34A','#15803D','#92400E','#78350F','#94A3B8','#FBBF24','#38BDF8','#F472B6','#A78BFA'];
+
+    function createParticle() {
+        var el = document.createElement('div');
+        el.className = 'block-particle';
+        var size = 6 + Math.random() * 10;
+        var left = Math.random() * 100;
+        var dur = 12 + Math.random() * 18;
+        var delay = Math.random() * dur;
+        var color = blockColors[Math.floor(Math.random() * blockColors.length)];
+        el.style.cssText =
+            'width:' + size + 'px;height:' + size + 'px;' +
+            'left:' + left + '%;bottom:-' + size + 'px;' +
+            'background:' + color + ';' +
+            'animation-duration:' + dur + 's;' +
+            'animation-delay:-' + delay + 's;' +
+            'border-radius:2px;';
+        particleContainer.appendChild(el);
+    }
+    /* Generate 20 particles */
+    for (var i = 0; i < 20; i++) { createParticle(); }
+
+    /* ===== Navigation Scroll Effect ===== */
+    var navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 40) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    /* ===== Mobile Menu Toggle ===== */
+    var hamburger = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', function() {
+        hamburger.classList.toggle('active');
+        mobileMenu.classList.toggle('open');
+    });
+    /* Close mobile menu when a link is clicked */
+    mobileMenu.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('open');
+        });
+    });
+
+    /* ===== Copy to Clipboard ===== */
+    var copyBtn = document.getElementById('copyBtn');
+    var copyLabel = document.getElementById('copyLabel');
+    var serverIP = 'cn-bj1.mfrp.space:42738';
+
+    copyBtn.addEventListener('click', function() {
+        navigator.clipboard.writeText(serverIP).then(function() {
+            copyBtn.classList.add('copied');
+            copyLabel.textContent = '已复制';
+            document.getElementById('copyIcon').textContent = '✅';
+            setTimeout(function() {
+                copyBtn.classList.remove('copied');
+                copyLabel.textContent = '复制';
+                document.getElementById('copyIcon').textContent = '📋';
+            }, 2000);
+        }).catch(function() {
+            /* Fallback for older browsers */
+            var ta = document.createElement('textarea');
+            ta.value = serverIP;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            copyBtn.classList.add('copied');
+            copyLabel.textContent = '已复制';
+            document.getElementById('copyIcon').textContent = '✅';
+            setTimeout(function() {
+                copyBtn.classList.remove('copied');
+                copyLabel.textContent = '复制';
+                document.getElementById('copyIcon').textContent = '📋';
+            }, 2000);
+        });
+    });
+
+    /* ===== FAQ Accordion ===== */
+    document.querySelectorAll('.faq-question').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var item = btn.parentElement;
+            var isOpen = item.classList.contains('open');
+
+            /* Close all items first */
+            document.querySelectorAll('.faq-item').forEach(function(fi) {
+                fi.classList.remove('open');
+                fi.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+            });
+
+            /* Toggle current item */
+            if (!isOpen) {
+                item.classList.add('open');
+                btn.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+
+    /* ===== Scroll Reveal (IntersectionObserver) ===== */
+    var revealElements = document.querySelectorAll('.reveal');
+    var revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealElements.forEach(function(el) {
+        revealObserver.observe(el);
+    });
+
+    /* ===== Smooth Anchor Scroll (fallback for older browsers) ===== */
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            var target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
